@@ -1,0 +1,17 @@
+# KRAB Boards for Arduino
+# ------------------------------------------------------------------------------
+# This platform does NOT contain its own core. Every KRAB board in boards.txt
+# borrows the compiler, core, recipes and upload tools from Espressif's official
+# "esp32:esp32" platform, which the user must install first.
+#
+# Everything in Espressif's platform.txt is inherited. Only the lines below are
+# ours.
+
+name=KRAB Development
+version=1.0.0
+
+# Espressif's recipes use {runtime.platform.path} to find tools/partitions/*.csv,
+# boot_app0.bin, espota.py, gen_esp32part.py and the debug SVD files. Those live
+# in the esp32 core, not in this package, so point runtime.platform.path at the
+# referenced core platform (see the Arduino platform specification).
+runtime.use_core_platform_path_for_runtime_platform_path=true

@@ -1,0 +1,80 @@
+# Push a tag like v1.0.1 to publish a release:
+#   git tag v1.0.1 && git push origin v1.0.1
+#
+# This workflow then
+#   1. builds krab-esp32-<version>.zip (board package) and Krab-<version>.zip (library)
+#   2. creates a GitHub Release with both zips
+#   3. adds the new version (URL, SHA-256 checksum, size) to package_krab_index.json
+#      on the default branch, so the Boards Manager sees it.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Check out the default branch (for the index)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: main
+
+      - name: Build zips and update package_krab_index.json
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          python3 src/tools/build_release.py "$VERSION" \
+            --repo "$GITHUB_REPOSITORY" \
+            --dist "$GITHUB_WORKSPACE/dist" \
+            --index "$GITHUB_WORKSPACE/main/package_krab_index.json"
+          ls -l dist
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: Test - install from the new index and compile every example
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          # Serve the new zip + index locally, exactly as GitHub will.
+          mkdir www && cp dist/*.zip www/
+          sed "s#https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION#http://127.0.0.1:8765#" \
+            main/package_krab_index.json > www/package_krab_index.json
+          (cd www && python3 -m http.server 8765 --bind 127.0.0.1 &) ; sleep 2
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli config add board_manager.additional_urls http://127.0.0.1:8765/package_krab_index.json
+          arduino-cli config set library.enable_unsafe_install true
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          arduino-cli core install "krab:esp32@$VERSION"
+          arduino-cli lib install --zip-path "dist/Krab-$VERSION.zip"
+          src/tools/compile_examples.sh krab:esp32:krab_esp32s3
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "KRAB Boards $VERSION" \
+            --notes "Board package and Krab library $VERSION. Install with the Boards Manager URL in the README." \
+            "dist/krab-esp32-$VERSION.zip" "dist/Krab-$VERSION.zip"
+
+      - name: Commit the updated index to the default branch
+        working-directory: main
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package_krab_index.json
+          git commit -m "Boards Manager index: add ${GITHUB_REF_NAME}" || echo "index unchanged"
+          git push

@@ -1,0 +1,35 @@
+{
+  "packages": [
+    {
+      "name": "krab",
+      "platforms": [
+        {
+          "name": "KRAB Development",
+          "architecture": "esp32",
+          "version": "1.0.0",
+          "category": "Contributed",
+          "help": {
+            "online": "https://github.com/kakada4life/krab-arduino"
+          },
+          "url": "https://github.com/kakada4life/krab-arduino/releases/download/v1.0.0/krab-esp32-1.0.0.zip",
+          "archiveFileName": "krab-esp32-1.0.0.zip",
+          "checksum": "SHA-256:f595f0f7d6f044d8082500bb12cd78c6d49f977c91843f315036bcebe0247a00",
+          "size": "5494",
+          "boards": [
+            {
+              "name": "KRAB ESP32-S3"
+            }
+          ],
+          "toolsDependencies": []
+        }
+      ],
+      "tools": [],
+      "maintainer": "KRAB",
+      "websiteURL": "https://github.com/kakada4life/krab-arduino",
+      "email": "",
+      "help": {
+        "online": "https://github.com/kakada4life/krab-arduino"
+      }
+    }
+  ]
+}
