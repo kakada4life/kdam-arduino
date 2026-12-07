@@ -219,6 +219,7 @@ Find them in **File → Examples → Krab**:
 | SPILoopback | tests SPI1 | one wire from MOSI to MISO |
 | UART1Echo | talks to another serial device | TX1 / RX1 |
 | WiFiScan | lists Wi-Fi networks nearby | none |
+| PS3Controller | reads a wireless PS2/PS3 receiver: buttons, sticks and vibration (hold L2 / R2) | receiver DAT/CMD/CS/CLK on MISO/MOSI/CS/SCLK, 10k pull-up on DAT, VCC on 3.3V |
 
 ---
 
