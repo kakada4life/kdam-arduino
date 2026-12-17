@@ -1,13 +1,13 @@
-# KRAB Boards for Arduino
+# KDAM Boards for Arduino
 # ------------------------------------------------------------------------------
-# This platform does NOT contain its own core. Every KRAB board in boards.txt
+# This platform does NOT contain its own core. Every KDAM board in boards.txt
 # borrows the compiler, core, recipes and upload tools from Espressif's official
 # "esp32:esp32" platform, which the user must install first.
 #
 # Everything in Espressif's platform.txt is inherited. Only the lines below are
 # ours.
 
-name=KRAB Development
+name=KDAM Development
 version=1.0.0
 
 # Espressif's recipes use {runtime.platform.path} to find tools/partitions/*.csv,

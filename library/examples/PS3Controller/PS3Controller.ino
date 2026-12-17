@@ -1,8 +1,8 @@
 /*
  * PS3Controller - test a wireless "PS3/PS2" game controller receiver
- * on a KRAB ESP32-S3 board.
+ * on a KDAM ESP32-S3 board.
  *
- * Wiring (receiver -> KRAB board), use the SPI1 header:
+ * Wiring (receiver -> KDAM board), use the SPI1 header:
  *
  *   DAT  -> MISO   (data from receiver)  + 10k resistor from MISO to 3.3V
  *   CMD  -> MOSI   (commands to receiver)
@@ -22,9 +22,9 @@
  *   hold R2 -> big motor (strong rumble); push the right stick UP
  *              while holding R2 to make it stronger
  */
-#include <Krab.h>
+#include <Kdam.h>
 
-// ---- pins (KRAB names, so this also works on other KRAB boards) ----------
+// ---- pins (KDAM names, so this also works on other KDAM boards) ----------
 const uint8_t PIN_DAT = MISO;
 const uint8_t PIN_CMD = MOSI;
 const uint8_t PIN_CS  = CS;
@@ -122,7 +122,7 @@ void setup() {
   delay(1500);  // time to open the Serial Monitor
   Serial.println();
   Serial.print("PS3 receiver test on ");
-  Serial.println(Krab.name());
+  Serial.println(Kdam.name());
 
   pinMode(PIN_DAT, INPUT_PULLUP);  // weak; add the 10k resistor too
   pinMode(PIN_CMD, OUTPUT);
@@ -151,7 +151,7 @@ void loop() {
     bigMotor = 0;
     if (connected) Serial.println("Controller lost.");
     connected = false;
-    Krab.led(false);
+    Kdam.led(false);
     if (millis() - lastWarn > 2000) {
       lastWarn = millis();
       printHex("No controller (reply mode ", s.mode);
@@ -183,7 +183,7 @@ void loop() {
   }
   lastButtons = s.buttons;
 
-  Krab.led(s.buttons != 0);
+  Kdam.led(s.buttons != 0);
 
   // Vibration for the next read. Bit 8 = L2, bit 9 = R2 (see BUTTON_NAMES).
   smallMotor = s.buttons & (1 << 8);

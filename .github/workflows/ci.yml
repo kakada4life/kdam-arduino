@@ -1,4 +1,4 @@
-# Compile every example for every KRAB board on each push / pull request.
+# Compile every example for every KDAM board on each push / pull request.
 name: Compile examples
 
 on:
@@ -23,16 +23,16 @@ jobs:
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
 
-      - name: Link KRAB platform and Krab library into the sketchbook
+      - name: Link KDAM platform and Kdam library into the sketchbook
         run: |
           SKETCHBOOK="$(arduino-cli config get directories.user)"
-          mkdir -p "$SKETCHBOOK/hardware/krab" "$SKETCHBOOK/libraries"
-          ln -s "$GITHUB_WORKSPACE/platform" "$SKETCHBOOK/hardware/krab/esp32"
-          ln -s "$GITHUB_WORKSPACE/library"  "$SKETCHBOOK/libraries/Krab"
-          arduino-cli board listall krab
+          mkdir -p "$SKETCHBOOK/hardware/kdam" "$SKETCHBOOK/libraries"
+          ln -s "$GITHUB_WORKSPACE/platform" "$SKETCHBOOK/hardware/kdam/esp32"
+          ln -s "$GITHUB_WORKSPACE/library"  "$SKETCHBOOK/libraries/Kdam"
+          arduino-cli board listall kdam
 
       - name: Compile examples
-        run: tools/compile_examples.sh krab:esp32:krab_esp32s3
+        run: tools/compile_examples.sh kdam:esp32:kdam_esp32s3
 
       - name: Check package index is valid JSON
-        run: python3 -m json.tool package_krab_index.json > /dev/null
+        run: python3 -m json.tool package_kdam_index.json > /dev/null

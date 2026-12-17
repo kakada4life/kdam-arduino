@@ -4,7 +4,7 @@
   No wiring needed. Open Tools > Serial Monitor (115200 baud).
   The LED is on while the board is scanning.
 */
-#include <Krab.h>
+#include <Kdam.h>
 #include <WiFi.h>
 
 void setup() {
@@ -16,9 +16,9 @@ void setup() {
 
 void loop() {
   Serial.println("Scanning ...");
-  Krab.led(true);
+  Kdam.led(true);
   int count = WiFi.scanNetworks();
-  Krab.led(false);
+  Kdam.led(false);
 
   if (count == 0) {
     Serial.println("No networks found.");

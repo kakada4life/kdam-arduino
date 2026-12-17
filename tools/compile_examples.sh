@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Compile every Krab library example for one or more KRAB boards.
+# Compile every Kdam library example for one or more KDAM boards.
 #
 #   tools/compile_examples.sh [FQBN ...]
 #
-# Default FQBN: krab:esp32:krab_esp32s3
+# Default FQBN: kdam:esp32:kdam_esp32s3
 # Set ARDUINO_CLI to use a specific arduino-cli binary (default: arduino-cli).
-# The KRAB platform and the Krab library must already be installed / linked.
+# The KDAM platform and the Kdam library must already be installed / linked.
 set -u
 
 CLI="${ARDUINO_CLI:-arduino-cli}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FQBNS=("$@")
-[ ${#FQBNS[@]} -eq 0 ] && FQBNS=("krab:esp32:krab_esp32s3")
+[ ${#FQBNS[@]} -eq 0 ] && FQBNS=("kdam:esp32:kdam_esp32s3")
 
 fail=0
 for fqbn in "${FQBNS[@]}"; do

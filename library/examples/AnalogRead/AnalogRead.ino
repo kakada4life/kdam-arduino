@@ -7,7 +7,7 @@
   Open Tools > Serial Monitor (115200 baud) and turn the knob.
   You will see a number from 0 to 4095, and the voltage in millivolts.
 */
-#include <Krab.h>
+#include <Kdam.h>
 
 void setup() {
   Serial.begin(115200);

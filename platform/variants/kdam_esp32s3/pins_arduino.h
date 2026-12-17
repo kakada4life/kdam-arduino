@@ -1,5 +1,5 @@
 /*
- * KRAB ESP32-S3 - pin map
+ * KDAM ESP32-S3 - pin map
  * Module: ESP32-S3-WROOM-1 N16R8 (16MB QIO flash, 8MB octal PSRAM)
  *
  * Use the names printed on the board. You never need GPIO numbers.
@@ -25,15 +25,15 @@
 #include "soc/soc_caps.h"
 
 /* ---- Board identity --------------------------------------------------- */
-#define KRAB_BOARD_NAME "KRAB ESP32-S3"
-#define KRAB_ESP32S3 1
-#include "../krab_common/krab_board.h"
+#define KDAM_BOARD_NAME "KDAM ESP32-S3"
+#define KDAM_ESP32S3 1
+#include "../kdam_common/kdam_board.h"
 
 /* Espressif's default native-USB IDs (USB Serial/JTAG) */
 #define USB_VID          0x303a
 #define USB_PID          0x1001
-#define USB_MANUFACTURER "KRAB"
-#define USB_PRODUCT      "KRAB ESP32-S3"
+#define USB_MANUFACTURER "KDAM"
+#define USB_PRODUCT      "KDAM ESP32-S3"
 
 /* ---- Built-in LED ----------------------------------------------------- */
 /* A plain LED on GPIO48. RGB_BUILTIN is intentionally NOT defined, so
@@ -41,8 +41,8 @@
 static const uint8_t LED_BUILTIN = 48;
 #define BUILTIN_LED  LED_BUILTIN /* backward compatibility */
 #define LED_BUILTIN  LED_BUILTIN /* allow #ifdef LED_BUILTIN */
-#define KRAB_LED_ON  HIGH
-#define KRAB_LED_OFF LOW
+#define KDAM_LED_ON  HIGH
+#define KDAM_LED_OFF LOW
 
 static const uint8_t BOOT_BUTTON = 0; /* reads LOW when pressed */
 
@@ -57,7 +57,7 @@ static const uint8_t A6 = 7;
 static const uint8_t A7 = 8;
 
 /* ---- Digital ---------------------------------------------------------- */
-#define D0 KRAB_PIN_MISSING(D0) /* KRAB digital pins start at D1 */
+#define D0 KDAM_PIN_MISSING(D0) /* KDAM digital pins start at D1 */
 static const uint8_t D1 = 21;
 static const uint8_t D2 = 38;
 static const uint8_t D3 = 39;

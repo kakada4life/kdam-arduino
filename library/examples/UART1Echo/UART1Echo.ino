@@ -2,15 +2,15 @@
   UART1Echo - talk to another device on TX1 / RX1.
 
   Wiring to another serial device (GPS, another board, a USB-serial cable):
-    KRAB TX1  ->  other device RX
-    KRAB RX1  <-  other device TX
-    KRAB GND  --  other device GND
+    KDAM TX1  ->  other device RX
+    KDAM RX1  <-  other device TX
+    KDAM GND  --  other device GND
   Quick self-test without another device: connect TX1 to RX1.
 
   Everything you type in the Serial Monitor (115200 baud) is sent out of TX1.
   Everything that arrives on RX1 is shown in the Serial Monitor.
 */
-#include <Krab.h>
+#include <Kdam.h>
 
 void setup() {
   Serial.begin(115200);  // USB, to the computer

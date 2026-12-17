@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="880" height="300" rx="16" fill="#1b1f24"/>
-  <text x="32" y="48" font-size="22" font-weight="700" fill="#ffffff">KRAB ESP32-S3 · pin names you write in code</text>
-  <text x="32" y="72" font-size="13" fill="#9aa4ae">The name on the board → the GPIO behind it. Same names on every KRAB board.</text>
+  <text x="32" y="48" font-size="22" font-weight="700" fill="#ffffff">KDAM ESP32-S3 · pin names you write in code</text>
+  <text x="32" y="72" font-size="13" fill="#9aa4ae">The name on the board → the GPIO behind it. Same names on every KDAM board.</text>
   <g font-size="13" font-family="Consolas, Menlo, monospace">
     <!-- Analog -->
     <text x="32" y="108" font-size="12" font-weight="700" fill="#4ade80" font-family="Segoe UI, Helvetica, Arial, sans-serif">ANALOG</text>

@@ -7,7 +7,7 @@
   Open Tools > Serial Monitor (115200 baud).
   With the wire: "PASS". Without the wire: "FAIL".
 */
-#include <Krab.h>
+#include <Kdam.h>
 
 void setup() {
   Serial.begin(115200);
@@ -33,12 +33,12 @@ void loop() {
 
   if (errors == 0) {
     Serial.println("PASS - every byte came back");
-    Krab.led(true);
+    Kdam.led(true);
   } else {
     Serial.print("FAIL - ");
     Serial.print(errors);
     Serial.println(" byte(s) were wrong. Is MOSI connected to MISO?");
-    Krab.led(false);
+    Kdam.led(false);
   }
 
   delay(1000);

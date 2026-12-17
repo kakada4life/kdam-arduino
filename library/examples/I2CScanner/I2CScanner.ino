@@ -7,7 +7,7 @@
   Open Tools > Serial Monitor (115200 baud). Every 5 seconds the
   sketch prints the address of every device it finds, for example 0x3C.
 */
-#include <Krab.h>
+#include <Kdam.h>
 
 void setup() {
   Serial.begin(115200);

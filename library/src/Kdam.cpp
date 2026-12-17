@@ -1,26 +1,26 @@
-#include "Krab.h"
+#include "Kdam.h"
 
 // Inside this file we need the real names, not the short-name macros.
 #undef SPI2
 
-krab::Board Krab;
+kdam::Board Kdam;
 
-namespace krab {
+namespace kdam {
 
-#if KRAB_HAS_SPI2
+#if KDAM_HAS_SPI2
 // The default SPI object uses the FSPI bus, so the second one uses HSPI.
 // It has no default pins: give them in SPI2.begin(sclk, miso, mosi, cs).
 SPIClass SPI2(HSPI);
 #endif
 
-#ifdef KRAB_LED_ON
+#ifdef KDAM_LED_ON
 void Board::led(bool on) {
   if (!_ledReady) {
     pinMode(LED_BUILTIN, OUTPUT);
     _ledReady = true;
   }
   _ledOn = on;
-  digitalWrite(LED_BUILTIN, on ? KRAB_LED_ON : KRAB_LED_OFF);
+  digitalWrite(LED_BUILTIN, on ? KDAM_LED_ON : KDAM_LED_OFF);
 }
 
 void Board::ledToggle() {
@@ -28,4 +28,4 @@ void Board::ledToggle() {
 }
 #endif
 
-}  // namespace krab
+}  // namespace kdam

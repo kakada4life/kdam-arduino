@@ -1,18 +1,18 @@
 /*
   Blink - make the built-in LED flash.
 
-  The LED on a KRAB board is next to the D8 pin.
-  Krab.led(true) turns it on, Krab.led(false) turns it off.
+  The LED on a KDAM board is next to the D8 pin.
+  Kdam.led(true) turns it on, Kdam.led(false) turns it off.
 */
-#include <Krab.h>
+#include <Kdam.h>
 
 void setup() {
-  // Nothing to set up: Krab.led() does it for you.
+  // Nothing to set up: Kdam.led() does it for you.
 }
 
 void loop() {
-  Krab.led(true);   // LED on
+  Kdam.led(true);   // LED on
   delay(500);       // wait half a second
-  Krab.led(false);  // LED off
+  Kdam.led(false);  // LED off
   delay(500);
 }

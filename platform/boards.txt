@@ -1,15 +1,15 @@
-# KRAB Boards - boards.txt
+# KDAM Boards - boards.txt
 # ------------------------------------------------------------------------------
-# Every KRAB board reuses Espressif's arduino-esp32 core ("esp32:esp32").
+# Every KDAM board reuses Espressif's arduino-esp32 core ("esp32:esp32").
 # The user must install "esp32 by Espressif Systems" from the Boards Manager
-# before installing KRAB Boards.
+# before installing KDAM Boards.
 #
 #   build.core=esp32:esp32        -> core source from the esp32 platform
 #   upload.tool=esp32:esptool_py  -> upload recipe from the esp32 platform
-#   build.variant=krab_xxx        -> OUR pin map, from ./variants/krab_xxx
+#   build.variant=kdam_xxx        -> OUR pin map, from ./variants/kdam_xxx
 #
-# To add a board: copy the whole krab_esp32s3 block, rename the prefix
-# (e.g. krab_esp32c3), change build.mcu/target/board/variant and the menus,
+# To add a board: copy the whole kdam_esp32s3 block, rename the prefix
+# (e.g. kdam_esp32c3), change build.mcu/target/board/variant and the menus,
 # and add a new folder in ./variants with a pins_arduino.h.
 
 menu.UploadSpeed=Upload Speed
@@ -30,205 +30,205 @@ menu.EraseFlash=Erase All Flash Before Sketch Upload
 menu.JTAGAdapter=JTAG Adapter
 
 ##############################################################################
-# KRAB ESP32-S3
+# KDAM ESP32-S3
 # Module: ESP32-S3-WROOM-1 N16R8 (16MB QIO flash, 8MB octal PSRAM), native USB
 ##############################################################################
 
-krab_esp32s3.name=KRAB ESP32-S3
+kdam_esp32s3.name=KDAM ESP32-S3
 
 # Native USB (USB Serial/JTAG) shows up as Espressif's default VID/PID.
-krab_esp32s3.vid.0=0x303a
-krab_esp32s3.pid.0=0x1001
-krab_esp32s3.upload_port.0.vid=0x303a
-krab_esp32s3.upload_port.0.pid=0x1001
+kdam_esp32s3.vid.0=0x303a
+kdam_esp32s3.pid.0=0x1001
+kdam_esp32s3.upload_port.0.vid=0x303a
+kdam_esp32s3.upload_port.0.pid=0x1001
 
 # Tools come from the esp32 platform.
-krab_esp32s3.bootloader.tool=esp32:esptool_py
-krab_esp32s3.bootloader.tool.default=esp32:esptool_py
-krab_esp32s3.upload.tool=esp32:esptool_py
-krab_esp32s3.upload.tool.default=esp32:esptool_py
-krab_esp32s3.upload.tool.network=esp32:esp_ota
+kdam_esp32s3.bootloader.tool=esp32:esptool_py
+kdam_esp32s3.bootloader.tool.default=esp32:esptool_py
+kdam_esp32s3.upload.tool=esp32:esptool_py
+kdam_esp32s3.upload.tool.default=esp32:esptool_py
+kdam_esp32s3.upload.tool.network=esp32:esp_ota
 
-krab_esp32s3.upload.maximum_size=6553600
-krab_esp32s3.upload.maximum_data_size=327680
-krab_esp32s3.upload.flags=
-krab_esp32s3.upload.extra_flags=
+kdam_esp32s3.upload.maximum_size=6553600
+kdam_esp32s3.upload.maximum_data_size=327680
+kdam_esp32s3.upload.flags=
+kdam_esp32s3.upload.extra_flags=
 # Hardware CDC/JTAG: esptool resets the chip into download mode over USB,
 # so no BOOT button press is needed.
-krab_esp32s3.upload.use_1200bps_touch=false
-krab_esp32s3.upload.wait_for_upload_port=false
+kdam_esp32s3.upload.use_1200bps_touch=false
+kdam_esp32s3.upload.wait_for_upload_port=false
 
-krab_esp32s3.serial.disableDTR=false
-krab_esp32s3.serial.disableRTS=false
+kdam_esp32s3.serial.disableDTR=false
+kdam_esp32s3.serial.disableRTS=false
 
-krab_esp32s3.build.tarch=xtensa
-krab_esp32s3.build.bootloader_addr=0x0
-krab_esp32s3.build.target=esp32s3
-krab_esp32s3.build.mcu=esp32s3
-krab_esp32s3.build.core=esp32:esp32
-krab_esp32s3.build.variant=krab_esp32s3
-krab_esp32s3.build.board=KRAB_ESP32S3
+kdam_esp32s3.build.tarch=xtensa
+kdam_esp32s3.build.bootloader_addr=0x0
+kdam_esp32s3.build.target=esp32s3
+kdam_esp32s3.build.mcu=esp32s3
+kdam_esp32s3.build.core=esp32:esp32
+kdam_esp32s3.build.variant=kdam_esp32s3
+kdam_esp32s3.build.board=KDAM_ESP32S3
 
 # Defaults (each one is the first entry of its menu below, too)
-krab_esp32s3.build.usb_mode=1
-krab_esp32s3.build.cdc_on_boot=1
-krab_esp32s3.build.msc_on_boot=0
-krab_esp32s3.build.dfu_on_boot=0
-krab_esp32s3.build.f_cpu=240000000L
-krab_esp32s3.build.flash_size=16MB
-krab_esp32s3.build.flash_freq=80m
-krab_esp32s3.build.flash_mode=dio
-krab_esp32s3.build.boot=qio
-krab_esp32s3.build.boot_freq=80m
-krab_esp32s3.build.partitions=default_16MB
-krab_esp32s3.build.defines=-DBOARD_HAS_PSRAM
-krab_esp32s3.build.loop_core=
-krab_esp32s3.build.event_core=
-krab_esp32s3.build.psram_type=opi
-krab_esp32s3.build.memory_type={build.boot}_{build.psram_type}
+kdam_esp32s3.build.usb_mode=1
+kdam_esp32s3.build.cdc_on_boot=1
+kdam_esp32s3.build.msc_on_boot=0
+kdam_esp32s3.build.dfu_on_boot=0
+kdam_esp32s3.build.f_cpu=240000000L
+kdam_esp32s3.build.flash_size=16MB
+kdam_esp32s3.build.flash_freq=80m
+kdam_esp32s3.build.flash_mode=dio
+kdam_esp32s3.build.boot=qio
+kdam_esp32s3.build.boot_freq=80m
+kdam_esp32s3.build.partitions=default_16MB
+kdam_esp32s3.build.defines=-DBOARD_HAS_PSRAM
+kdam_esp32s3.build.loop_core=
+kdam_esp32s3.build.event_core=
+kdam_esp32s3.build.psram_type=opi
+kdam_esp32s3.build.memory_type={build.boot}_{build.psram_type}
 
 ## USB ----------------------------------------------------------------------
-krab_esp32s3.menu.CDCOnBoot.cdc=Enabled
-krab_esp32s3.menu.CDCOnBoot.cdc.build.cdc_on_boot=1
-krab_esp32s3.menu.CDCOnBoot.default=Disabled
-krab_esp32s3.menu.CDCOnBoot.default.build.cdc_on_boot=0
+kdam_esp32s3.menu.CDCOnBoot.cdc=Enabled
+kdam_esp32s3.menu.CDCOnBoot.cdc.build.cdc_on_boot=1
+kdam_esp32s3.menu.CDCOnBoot.default=Disabled
+kdam_esp32s3.menu.CDCOnBoot.default.build.cdc_on_boot=0
 
-krab_esp32s3.menu.USBMode.hwcdc=Hardware CDC and JTAG
-krab_esp32s3.menu.USBMode.hwcdc.build.usb_mode=1
-krab_esp32s3.menu.USBMode.default=USB-OTG (TinyUSB)
-krab_esp32s3.menu.USBMode.default.build.usb_mode=0
+kdam_esp32s3.menu.USBMode.hwcdc=Hardware CDC and JTAG
+kdam_esp32s3.menu.USBMode.hwcdc.build.usb_mode=1
+kdam_esp32s3.menu.USBMode.default=USB-OTG (TinyUSB)
+kdam_esp32s3.menu.USBMode.default.build.usb_mode=0
 
-krab_esp32s3.menu.UploadMode.default=UART0 / Hardware CDC
-krab_esp32s3.menu.UploadMode.default.upload.use_1200bps_touch=false
-krab_esp32s3.menu.UploadMode.default.upload.wait_for_upload_port=false
-krab_esp32s3.menu.UploadMode.cdc=USB-OTG CDC (TinyUSB)
-krab_esp32s3.menu.UploadMode.cdc.upload.use_1200bps_touch=true
-krab_esp32s3.menu.UploadMode.cdc.upload.wait_for_upload_port=true
+kdam_esp32s3.menu.UploadMode.default=UART0 / Hardware CDC
+kdam_esp32s3.menu.UploadMode.default.upload.use_1200bps_touch=false
+kdam_esp32s3.menu.UploadMode.default.upload.wait_for_upload_port=false
+kdam_esp32s3.menu.UploadMode.cdc=USB-OTG CDC (TinyUSB)
+kdam_esp32s3.menu.UploadMode.cdc.upload.use_1200bps_touch=true
+kdam_esp32s3.menu.UploadMode.cdc.upload.wait_for_upload_port=true
 
-krab_esp32s3.menu.MSCOnBoot.default=Disabled
-krab_esp32s3.menu.MSCOnBoot.default.build.msc_on_boot=0
-krab_esp32s3.menu.MSCOnBoot.msc=Enabled (Requires USB-OTG Mode)
-krab_esp32s3.menu.MSCOnBoot.msc.build.msc_on_boot=1
+kdam_esp32s3.menu.MSCOnBoot.default=Disabled
+kdam_esp32s3.menu.MSCOnBoot.default.build.msc_on_boot=0
+kdam_esp32s3.menu.MSCOnBoot.msc=Enabled (Requires USB-OTG Mode)
+kdam_esp32s3.menu.MSCOnBoot.msc.build.msc_on_boot=1
 
-krab_esp32s3.menu.DFUOnBoot.default=Disabled
-krab_esp32s3.menu.DFUOnBoot.default.build.dfu_on_boot=0
-krab_esp32s3.menu.DFUOnBoot.dfu=Enabled (Requires USB-OTG Mode)
-krab_esp32s3.menu.DFUOnBoot.dfu.build.dfu_on_boot=1
+kdam_esp32s3.menu.DFUOnBoot.default=Disabled
+kdam_esp32s3.menu.DFUOnBoot.default.build.dfu_on_boot=0
+kdam_esp32s3.menu.DFUOnBoot.dfu=Enabled (Requires USB-OTG Mode)
+kdam_esp32s3.menu.DFUOnBoot.dfu.build.dfu_on_boot=1
 
 ## Memory (only settings that are valid for the N16R8 module) ---------------
-krab_esp32s3.menu.PSRAM.opi=OPI PSRAM
-krab_esp32s3.menu.PSRAM.opi.build.defines=-DBOARD_HAS_PSRAM
-krab_esp32s3.menu.PSRAM.opi.build.psram_type=opi
-krab_esp32s3.menu.PSRAM.disabled=Disabled
-krab_esp32s3.menu.PSRAM.disabled.build.defines=
-krab_esp32s3.menu.PSRAM.disabled.build.psram_type=qspi
+kdam_esp32s3.menu.PSRAM.opi=OPI PSRAM
+kdam_esp32s3.menu.PSRAM.opi.build.defines=-DBOARD_HAS_PSRAM
+kdam_esp32s3.menu.PSRAM.opi.build.psram_type=opi
+kdam_esp32s3.menu.PSRAM.disabled=Disabled
+kdam_esp32s3.menu.PSRAM.disabled.build.defines=
+kdam_esp32s3.menu.PSRAM.disabled.build.psram_type=qspi
 
-krab_esp32s3.menu.FlashMode.qio=QIO 80MHz
-krab_esp32s3.menu.FlashMode.qio.build.flash_mode=dio
-krab_esp32s3.menu.FlashMode.qio.build.boot=qio
-krab_esp32s3.menu.FlashMode.qio.build.boot_freq=80m
-krab_esp32s3.menu.FlashMode.qio.build.flash_freq=80m
-krab_esp32s3.menu.FlashMode.dio=DIO 80MHz
-krab_esp32s3.menu.FlashMode.dio.build.flash_mode=dio
-krab_esp32s3.menu.FlashMode.dio.build.boot=dio
-krab_esp32s3.menu.FlashMode.dio.build.boot_freq=80m
-krab_esp32s3.menu.FlashMode.dio.build.flash_freq=80m
+kdam_esp32s3.menu.FlashMode.qio=QIO 80MHz
+kdam_esp32s3.menu.FlashMode.qio.build.flash_mode=dio
+kdam_esp32s3.menu.FlashMode.qio.build.boot=qio
+kdam_esp32s3.menu.FlashMode.qio.build.boot_freq=80m
+kdam_esp32s3.menu.FlashMode.qio.build.flash_freq=80m
+kdam_esp32s3.menu.FlashMode.dio=DIO 80MHz
+kdam_esp32s3.menu.FlashMode.dio.build.flash_mode=dio
+kdam_esp32s3.menu.FlashMode.dio.build.boot=dio
+kdam_esp32s3.menu.FlashMode.dio.build.boot_freq=80m
+kdam_esp32s3.menu.FlashMode.dio.build.flash_freq=80m
 
-krab_esp32s3.menu.FlashSize.16M=16MB (128Mb)
-krab_esp32s3.menu.FlashSize.16M.build.flash_size=16MB
+kdam_esp32s3.menu.FlashSize.16M=16MB (128Mb)
+kdam_esp32s3.menu.FlashSize.16M.build.flash_size=16MB
 
-krab_esp32s3.menu.PartitionScheme.default_16MB=16MB with large app (6.25MB APP x2 with OTA / 3.4MB SPIFFS)
-krab_esp32s3.menu.PartitionScheme.default_16MB.build.partitions=default_16MB
-krab_esp32s3.menu.PartitionScheme.default_16MB.upload.maximum_size=6553600
-krab_esp32s3.menu.PartitionScheme.large_spiffs=16MB with large SPIFFS (4.5MB APP x2 with OTA / 6.9MB SPIFFS)
-krab_esp32s3.menu.PartitionScheme.large_spiffs.build.partitions=large_spiffs_16MB
-krab_esp32s3.menu.PartitionScheme.large_spiffs.upload.maximum_size=4718592
-krab_esp32s3.menu.PartitionScheme.app3M_fat9M_16MB=16MB with FATFS (3MB APP x2 with OTA / 9.9MB FATFS)
-krab_esp32s3.menu.PartitionScheme.app3M_fat9M_16MB.build.partitions=app3M_fat9M_16MB
-krab_esp32s3.menu.PartitionScheme.app3M_fat9M_16MB.upload.maximum_size=3145728
-krab_esp32s3.menu.PartitionScheme.fatflash=16MB with big FATFS (2MB APP x2 with OTA / 12.5MB FATFS)
-krab_esp32s3.menu.PartitionScheme.fatflash.build.partitions=ffat
-krab_esp32s3.menu.PartitionScheme.fatflash.upload.maximum_size=2097152
-krab_esp32s3.menu.PartitionScheme.esp_sr_16=ESP SR 16M (3MB APP/7MB SPIFFS/2.9MB MODEL)
-krab_esp32s3.menu.PartitionScheme.esp_sr_16.upload.maximum_size=3145728
-krab_esp32s3.menu.PartitionScheme.esp_sr_16.upload.extra_flags=0xD10000 {build.path}/srmodels.bin
-krab_esp32s3.menu.PartitionScheme.esp_sr_16.build.partitions=esp_sr_16
-krab_esp32s3.menu.PartitionScheme.huge_app=Huge APP (3MB No OTA/1MB SPIFFS)
-krab_esp32s3.menu.PartitionScheme.huge_app.build.partitions=huge_app
-krab_esp32s3.menu.PartitionScheme.huge_app.upload.maximum_size=3145728
-krab_esp32s3.menu.PartitionScheme.default=Default 4MB with spiffs (1.2MB APP/1.5MB SPIFFS)
-krab_esp32s3.menu.PartitionScheme.default.build.partitions=default
-krab_esp32s3.menu.PartitionScheme.default.upload.maximum_size=1310720
-krab_esp32s3.menu.PartitionScheme.custom=Custom (partitions.csv in sketch folder)
-krab_esp32s3.menu.PartitionScheme.custom.build.partitions=
-krab_esp32s3.menu.PartitionScheme.custom.upload.maximum_size=16777216
+kdam_esp32s3.menu.PartitionScheme.default_16MB=16MB with large app (6.25MB APP x2 with OTA / 3.4MB SPIFFS)
+kdam_esp32s3.menu.PartitionScheme.default_16MB.build.partitions=default_16MB
+kdam_esp32s3.menu.PartitionScheme.default_16MB.upload.maximum_size=6553600
+kdam_esp32s3.menu.PartitionScheme.large_spiffs=16MB with large SPIFFS (4.5MB APP x2 with OTA / 6.9MB SPIFFS)
+kdam_esp32s3.menu.PartitionScheme.large_spiffs.build.partitions=large_spiffs_16MB
+kdam_esp32s3.menu.PartitionScheme.large_spiffs.upload.maximum_size=4718592
+kdam_esp32s3.menu.PartitionScheme.app3M_fat9M_16MB=16MB with FATFS (3MB APP x2 with OTA / 9.9MB FATFS)
+kdam_esp32s3.menu.PartitionScheme.app3M_fat9M_16MB.build.partitions=app3M_fat9M_16MB
+kdam_esp32s3.menu.PartitionScheme.app3M_fat9M_16MB.upload.maximum_size=3145728
+kdam_esp32s3.menu.PartitionScheme.fatflash=16MB with big FATFS (2MB APP x2 with OTA / 12.5MB FATFS)
+kdam_esp32s3.menu.PartitionScheme.fatflash.build.partitions=ffat
+kdam_esp32s3.menu.PartitionScheme.fatflash.upload.maximum_size=2097152
+kdam_esp32s3.menu.PartitionScheme.esp_sr_16=ESP SR 16M (3MB APP/7MB SPIFFS/2.9MB MODEL)
+kdam_esp32s3.menu.PartitionScheme.esp_sr_16.upload.maximum_size=3145728
+kdam_esp32s3.menu.PartitionScheme.esp_sr_16.upload.extra_flags=0xD10000 {build.path}/srmodels.bin
+kdam_esp32s3.menu.PartitionScheme.esp_sr_16.build.partitions=esp_sr_16
+kdam_esp32s3.menu.PartitionScheme.huge_app=Huge APP (3MB No OTA/1MB SPIFFS)
+kdam_esp32s3.menu.PartitionScheme.huge_app.build.partitions=huge_app
+kdam_esp32s3.menu.PartitionScheme.huge_app.upload.maximum_size=3145728
+kdam_esp32s3.menu.PartitionScheme.default=Default 4MB with spiffs (1.2MB APP/1.5MB SPIFFS)
+kdam_esp32s3.menu.PartitionScheme.default.build.partitions=default
+kdam_esp32s3.menu.PartitionScheme.default.upload.maximum_size=1310720
+kdam_esp32s3.menu.PartitionScheme.custom=Custom (partitions.csv in sketch folder)
+kdam_esp32s3.menu.PartitionScheme.custom.build.partitions=
+kdam_esp32s3.menu.PartitionScheme.custom.upload.maximum_size=16777216
 
 ## CPU / cores ---------------------------------------------------------------
-krab_esp32s3.menu.CPUFreq.240=240MHz (WiFi)
-krab_esp32s3.menu.CPUFreq.240.build.f_cpu=240000000L
-krab_esp32s3.menu.CPUFreq.160=160MHz (WiFi)
-krab_esp32s3.menu.CPUFreq.160.build.f_cpu=160000000L
-krab_esp32s3.menu.CPUFreq.80=80MHz (WiFi)
-krab_esp32s3.menu.CPUFreq.80.build.f_cpu=80000000L
-krab_esp32s3.menu.CPUFreq.40=40MHz
-krab_esp32s3.menu.CPUFreq.40.build.f_cpu=40000000L
-krab_esp32s3.menu.CPUFreq.20=20MHz
-krab_esp32s3.menu.CPUFreq.20.build.f_cpu=20000000L
-krab_esp32s3.menu.CPUFreq.10=10MHz
-krab_esp32s3.menu.CPUFreq.10.build.f_cpu=10000000L
+kdam_esp32s3.menu.CPUFreq.240=240MHz (WiFi)
+kdam_esp32s3.menu.CPUFreq.240.build.f_cpu=240000000L
+kdam_esp32s3.menu.CPUFreq.160=160MHz (WiFi)
+kdam_esp32s3.menu.CPUFreq.160.build.f_cpu=160000000L
+kdam_esp32s3.menu.CPUFreq.80=80MHz (WiFi)
+kdam_esp32s3.menu.CPUFreq.80.build.f_cpu=80000000L
+kdam_esp32s3.menu.CPUFreq.40=40MHz
+kdam_esp32s3.menu.CPUFreq.40.build.f_cpu=40000000L
+kdam_esp32s3.menu.CPUFreq.20=20MHz
+kdam_esp32s3.menu.CPUFreq.20.build.f_cpu=20000000L
+kdam_esp32s3.menu.CPUFreq.10=10MHz
+kdam_esp32s3.menu.CPUFreq.10.build.f_cpu=10000000L
 
-krab_esp32s3.menu.LoopCore.1=Core 1
-krab_esp32s3.menu.LoopCore.1.build.loop_core=-DARDUINO_RUNNING_CORE=1
-krab_esp32s3.menu.LoopCore.0=Core 0
-krab_esp32s3.menu.LoopCore.0.build.loop_core=-DARDUINO_RUNNING_CORE=0
+kdam_esp32s3.menu.LoopCore.1=Core 1
+kdam_esp32s3.menu.LoopCore.1.build.loop_core=-DARDUINO_RUNNING_CORE=1
+kdam_esp32s3.menu.LoopCore.0=Core 0
+kdam_esp32s3.menu.LoopCore.0.build.loop_core=-DARDUINO_RUNNING_CORE=0
 
-krab_esp32s3.menu.EventsCore.1=Core 1
-krab_esp32s3.menu.EventsCore.1.build.event_core=-DARDUINO_EVENT_RUNNING_CORE=1
-krab_esp32s3.menu.EventsCore.0=Core 0
-krab_esp32s3.menu.EventsCore.0.build.event_core=-DARDUINO_EVENT_RUNNING_CORE=0
+kdam_esp32s3.menu.EventsCore.1=Core 1
+kdam_esp32s3.menu.EventsCore.1.build.event_core=-DARDUINO_EVENT_RUNNING_CORE=1
+kdam_esp32s3.menu.EventsCore.0=Core 0
+kdam_esp32s3.menu.EventsCore.0.build.event_core=-DARDUINO_EVENT_RUNNING_CORE=0
 
 ## Upload / debug ------------------------------------------------------------
-krab_esp32s3.menu.UploadSpeed.921600=921600
-krab_esp32s3.menu.UploadSpeed.921600.upload.speed=921600
-krab_esp32s3.menu.UploadSpeed.115200=115200
-krab_esp32s3.menu.UploadSpeed.115200.upload.speed=115200
-krab_esp32s3.menu.UploadSpeed.256000.windows=256000
-krab_esp32s3.menu.UploadSpeed.256000.upload.speed=256000
-krab_esp32s3.menu.UploadSpeed.230400.windows.upload.speed=256000
-krab_esp32s3.menu.UploadSpeed.230400=230400
-krab_esp32s3.menu.UploadSpeed.230400.upload.speed=230400
-krab_esp32s3.menu.UploadSpeed.460800.linux=460800
-krab_esp32s3.menu.UploadSpeed.460800.macosx=460800
-krab_esp32s3.menu.UploadSpeed.460800.upload.speed=460800
-krab_esp32s3.menu.UploadSpeed.512000.windows=512000
-krab_esp32s3.menu.UploadSpeed.512000.upload.speed=512000
+kdam_esp32s3.menu.UploadSpeed.921600=921600
+kdam_esp32s3.menu.UploadSpeed.921600.upload.speed=921600
+kdam_esp32s3.menu.UploadSpeed.115200=115200
+kdam_esp32s3.menu.UploadSpeed.115200.upload.speed=115200
+kdam_esp32s3.menu.UploadSpeed.256000.windows=256000
+kdam_esp32s3.menu.UploadSpeed.256000.upload.speed=256000
+kdam_esp32s3.menu.UploadSpeed.230400.windows.upload.speed=256000
+kdam_esp32s3.menu.UploadSpeed.230400=230400
+kdam_esp32s3.menu.UploadSpeed.230400.upload.speed=230400
+kdam_esp32s3.menu.UploadSpeed.460800.linux=460800
+kdam_esp32s3.menu.UploadSpeed.460800.macosx=460800
+kdam_esp32s3.menu.UploadSpeed.460800.upload.speed=460800
+kdam_esp32s3.menu.UploadSpeed.512000.windows=512000
+kdam_esp32s3.menu.UploadSpeed.512000.upload.speed=512000
 
-krab_esp32s3.menu.DebugLevel.none=None
-krab_esp32s3.menu.DebugLevel.none.build.code_debug=0
-krab_esp32s3.menu.DebugLevel.error=Error
-krab_esp32s3.menu.DebugLevel.error.build.code_debug=1
-krab_esp32s3.menu.DebugLevel.warn=Warn
-krab_esp32s3.menu.DebugLevel.warn.build.code_debug=2
-krab_esp32s3.menu.DebugLevel.info=Info
-krab_esp32s3.menu.DebugLevel.info.build.code_debug=3
-krab_esp32s3.menu.DebugLevel.debug=Debug
-krab_esp32s3.menu.DebugLevel.debug.build.code_debug=4
-krab_esp32s3.menu.DebugLevel.verbose=Verbose
-krab_esp32s3.menu.DebugLevel.verbose.build.code_debug=5
+kdam_esp32s3.menu.DebugLevel.none=None
+kdam_esp32s3.menu.DebugLevel.none.build.code_debug=0
+kdam_esp32s3.menu.DebugLevel.error=Error
+kdam_esp32s3.menu.DebugLevel.error.build.code_debug=1
+kdam_esp32s3.menu.DebugLevel.warn=Warn
+kdam_esp32s3.menu.DebugLevel.warn.build.code_debug=2
+kdam_esp32s3.menu.DebugLevel.info=Info
+kdam_esp32s3.menu.DebugLevel.info.build.code_debug=3
+kdam_esp32s3.menu.DebugLevel.debug=Debug
+kdam_esp32s3.menu.DebugLevel.debug.build.code_debug=4
+kdam_esp32s3.menu.DebugLevel.verbose=Verbose
+kdam_esp32s3.menu.DebugLevel.verbose.build.code_debug=5
 
-krab_esp32s3.menu.EraseFlash.none=Disabled
-krab_esp32s3.menu.EraseFlash.none.upload.erase_cmd=
-krab_esp32s3.menu.EraseFlash.all=Enabled
-krab_esp32s3.menu.EraseFlash.all.upload.erase_cmd=-e
+kdam_esp32s3.menu.EraseFlash.none=Disabled
+kdam_esp32s3.menu.EraseFlash.none.upload.erase_cmd=
+kdam_esp32s3.menu.EraseFlash.all=Enabled
+kdam_esp32s3.menu.EraseFlash.all.upload.erase_cmd=-e
 
-krab_esp32s3.menu.JTAGAdapter.default=Disabled
-krab_esp32s3.menu.JTAGAdapter.default.build.copy_jtag_files=0
-krab_esp32s3.menu.JTAGAdapter.builtin=Integrated USB JTAG
-krab_esp32s3.menu.JTAGAdapter.builtin.build.openocdscript=esp32s3-builtin.cfg
-krab_esp32s3.menu.JTAGAdapter.builtin.build.copy_jtag_files=1
-krab_esp32s3.menu.JTAGAdapter.external=FTDI Adapter
-krab_esp32s3.menu.JTAGAdapter.external.build.openocdscript=esp32s3-ftdi.cfg
-krab_esp32s3.menu.JTAGAdapter.external.build.copy_jtag_files=1
-krab_esp32s3.menu.JTAGAdapter.bridge=ESP USB Bridge
-krab_esp32s3.menu.JTAGAdapter.bridge.build.openocdscript=esp32s3-bridge.cfg
-krab_esp32s3.menu.JTAGAdapter.bridge.build.copy_jtag_files=1
+kdam_esp32s3.menu.JTAGAdapter.default=Disabled
+kdam_esp32s3.menu.JTAGAdapter.default.build.copy_jtag_files=0
+kdam_esp32s3.menu.JTAGAdapter.builtin=Integrated USB JTAG
+kdam_esp32s3.menu.JTAGAdapter.builtin.build.openocdscript=esp32s3-builtin.cfg
+kdam_esp32s3.menu.JTAGAdapter.builtin.build.copy_jtag_files=1
+kdam_esp32s3.menu.JTAGAdapter.external=FTDI Adapter
+kdam_esp32s3.menu.JTAGAdapter.external.build.openocdscript=esp32s3-ftdi.cfg
+kdam_esp32s3.menu.JTAGAdapter.external.build.copy_jtag_files=1
+kdam_esp32s3.menu.JTAGAdapter.bridge=ESP USB Bridge
+kdam_esp32s3.menu.JTAGAdapter.bridge.build.openocdscript=esp32s3-bridge.cfg
+kdam_esp32s3.menu.JTAGAdapter.bridge.build.copy_jtag_files=1
