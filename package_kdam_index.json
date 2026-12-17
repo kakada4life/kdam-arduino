@@ -1,0 +1,35 @@
+{
+  "packages": [
+    {
+      "name": "kdam",
+      "platforms": [
+        {
+          "name": "KDAM Development",
+          "architecture": "esp32",
+          "version": "2.0.0",
+          "category": "Contributed",
+          "help": {
+            "online": "https://github.com/kakada4life/kdam-arduino"
+          },
+          "url": "https://github.com/kakada4life/kdam-arduino/releases/download/v2.0.0/kdam-esp32-2.0.0.zip",
+          "archiveFileName": "kdam-esp32-2.0.0.zip",
+          "checksum": "SHA-256:baf5a48f783917918f1b9ad42ed14dcf47eb0f2b56ec6b8e350419afd5415fb0",
+          "size": "5492",
+          "boards": [
+            {
+              "name": "KDAM ESP32-S3"
+            }
+          ],
+          "toolsDependencies": []
+        }
+      ],
+      "tools": [],
+      "maintainer": "KDAM",
+      "websiteURL": "https://github.com/kakada4life/kdam-arduino",
+      "email": "",
+      "help": {
+        "online": "https://github.com/kakada4life/kdam-arduino"
+      }
+    }
+  ]
+}
